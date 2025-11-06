@@ -1,0 +1,36 @@
+mysql:
+  image: mysql:8.0
+  storage: 5Gi
+  rootPassword: root
+  database: ecommerce
+  existingClaim: mysql-pvc   
+
+
+backend:
+  image: mrjack1525/travel-booking-back:v1
+  replicas: 2
+  port: 8080
+  nodePort: 30085
+
+frontend:
+  image: mrjack1525/travel-booking:v1
+  replicas: 2
+  port: 8080
+  nodePort: 30084
+
+ingress:
+  enabled: true
+  host: ecommerce.local
+
+autoscaling:
+  backend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 60
+
+  frontend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 60
